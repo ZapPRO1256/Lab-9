@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 96,
+      "left": -158.36,
+      "attrs": { "fastTLS": "1" }
+    },
+    { "type": "wokwi-ili9341", "id": "lcd1", "top": -66.4, "left": 95.7, "rotate": 90, "attrs": {}},
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 8.3, "left": -211.4, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": 87.9, "left": -359.3, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-19.2", "v91.54" ] ],
+    [ "lcd1:RST", "esp:4", "purple", [ "h-48", "v67.2" ] ],
+    [ "lcd1:D/C", "esp:2", "#8f4814", [ "h-28.8", "v44.14" ] ],
+    [ "lcd1:SCK", "esp:18", "gray", [ "v-0.01", "h-48", "v-19.2" ] ],
+    [ "lcd1:MISO", "esp:19", "orange", [ "h-67.2", "v-9.61", "h-19.2" ] ],
+    [ "lcd1:MOSI", "esp:23", "green", [ "h-124.81", "v-105.6" ] ],
+    [ "esp:5V", "lcd1:VCC", "red", [ "h-21.83", "v-206.3", "h201.6", "v48.5" ] ],
+    [ "lcd1:CS", "esp:15", "violet", [ "h-57.6", "v105.6" ] ],
+    [ "pot1:SIG", "esp:35", "green", [ "v0" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "v172.8", "h-19.2" ] ],
+    [ "ultrasonic1:GND", "esp:GND.1", "black", [ "v76.8", "h37.2" ] ],
+    [ "ultrasonic1:VCC", "esp:3V3", "red", [ "v9.6", "h124.8", "v-67.2" ] ],
+    [ "ultrasonic1:ECHO", "esp:14", "green", [ "v0" ] ],
+    [ "ultrasonic1:TRIG", "esp:27", "green", [ "v48", "h66.8", "v-19.2" ] ]
+  ],
+  "dependencies": {}
+}
